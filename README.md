@@ -1,46 +1,29 @@
-# Role : Data Scientist
-**Predictive Modeling | Machine Learning | Data Engineering**
-*Aligarh, IN • [yourname@email.com](mailto:yourname@email.com) • [Portfolio](https://yourportfolio.com)*
+# Md Ahmod Akram Choudhury
 
----
+AI engineer and MCA student at Aligarh Muslim University. I build AI assistants, retrieval systems, and machine learning applications.
 
-### 📊 Executive Summary
-Data Scientist with 5+ years of experience in building end-to-end machine learning pipelines and turning complex datasets into actionable business insights. Proven track record in optimizing customer churn models and automating ETL processes. Passionate about Deep Learning and Ethical AI.
+[Portfolio](https://akramchy.app/) · [LinkedIn](https://www.linkedin.com/in/md-ahmod-akram-choudhury/) · [LeetCode](https://leetcode.com/u/akram2001/) · [Email](mailto:ahmodakramchoudhury@gmail.com)
 
----
+[![Portfolio preview](assets/preview.png)](https://akramchy.app/)
 
-### 🛠️ Technical Stack
-* **Languages:** Python (Pandas, Scikit-Learn, PyTorch), R, SQL (PostgreSQL, BigQuery).
-* **Data Visualization:** Tableau, PowerBI, Matplotlib, Plotly.
-* **Tools & Cloud:** AWS (S3, SageMaker), Docker, Git, Apache Spark.
-* **Specialties:** NLP, Computer Vision, Time-Series Forecasting, A/B Testing.
+## Selected work
 
----
+- [ChatAMU](https://amu.akramchy.app/chat) searches university web pages and PDFs, retrieves relevant passages, and links students to the original documents. [Read the implementation](https://github.com/mdakram2001/AMU-Utilities/tree/main/chatamu).
+- [JobScout AI](https://github.com/mdakram2001/Job-Finder-AI-Agent) uses LangGraph agents to parse résumés, discover jobs, and match skills to requirements.
+- [Agentic Chatbot](https://github.com/mdakram2001/ChatbotProject) uses SQLite checkpoints to resume conversations and supports human review of agent actions.
+- [AMU Utilities](https://github.com/mdakram2001/AMU-Utilities) includes a semester result portal, an MCP server, and placement practice tools.
+- [Emotion Detection](https://github.com/mdakram2001/Emotion-Detection-Mlops-Pipeline) uses DVC to reproduce the stages of a text classification pipeline.
+- [Gurgaon Real Estate](https://github.com/mdakram2001/Real-Estate-App) brings price estimation, area comparisons, and recommendations together in Streamlit.
 
-### 💼 Professional Experience
+## Running the portfolio
 
-#### **Senior Data Scientist** | DataLogix Corp
-*Jan 2021 – Present*
-* Developed a **Random Forest** classification model to predict user churn, reducing attrition by **18%** in the first year.
-* Architected an automated data pipeline using **Airflow**, reducing manual reporting time by 40 hours/month.
-* Collaborated with Product teams to design A/B tests for new feature launches, ensuring 95% statistical significance.
+This is a static site. Run `python -m http.server 8000 --bind 127.0.0.1` in the project folder and open [localhost](http://127.0.0.1:8000/). No build step or API keys are needed.
 
-#### **Data Analyst** | Insight Analytics
-*June 2018 – Dec 2020*
-* Cleaned and processed datasets of 1M+ rows using SQL and Python.
-* Built a dashboard that identified $200k in annual cost savings by optimizing supply chain logistics.
+- Edit project descriptions, case studies, links, and skills in `index.html`.
+- `style.css` controls the layout, color themes, and transitions. `script.js` handles navigation, dialogs, filters, and accessibility controls.
+- `sculpture.js` draws the animated trefoil in WebGL 2. Browsers without WebGL display `assets/knot.webp`. The pause button controls motion across the site.
+- The public [résumé](assets/Akram-Choudhury-Resume.pdf) is a separate PDF. Replace it when you update the website’s credentials.
+- Contact uses an email link and a copy button. The site collects no form submissions.
+- Keep `CNAME` and the `assets` folder with the site when publishing.
 
----
-
-### 🧪 Key Projects
-* **[Predictive Stock Market Tool](https://github.com/your-repo)**: Built a Long Short-Term Memory (LSTM) network to forecast price movements.
-* **[Sentiment Analysis Engine](https://github.com/your-repo)**: Processed 50k+ Twitter mentions using NLP to gauge brand health in real-time.
-
----
-
-### 🌐 Let's Connect
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/yourusername)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yourusername)
-[![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=Kaggle&logoColor=white)](https://kaggle.com/yourusername)
-
----
+Manrope and Inter are self-hosted under the SIL Open Font License. License texts are in [assets/fonts](assets/fonts/). Technology and social marks come from [Simple Icons](https://simpleicons.org/) and belong to their respective owners.
