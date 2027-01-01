@@ -14,13 +14,13 @@
     function setTheme(light) {
         root.classList.toggle('light', light);
         label(theme, light ? 'Use dark theme' : 'Use light theme');
-        one('meta[name=theme-color]').content = light ? '#f9f9ff' : '#09090f';
+        one('meta[name=theme-color]').content = light ? '#f5fafa' : '#080f13';
     }
 
     function setMotion(paused) {
         root.classList.toggle('still', paused);
-        label(motion, paused ? 'Play animations' : 'Pause animations');
-        document.dispatchEvent(new Event('motionchange'));
+        root.classList.toggle('motion-enabled', !paused);
+        label(motion, paused ? 'Enable motion' : 'Reduce motion');
     }
 
     // Some embedded browsers disallow site storage.
@@ -29,25 +29,21 @@
         setTheme(!root.classList.contains('light'));
         try { localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark'); } catch {}
     });
-    setMotion(reduced.matches);
-    reduced.addEventListener('change', () => setMotion(reduced.matches));
-    motion.addEventListener('click', () => setMotion(!root.classList.contains('still')));
-
-    const sky = one('.stars');
-    for (let j = 0; j < 106; j++) {
-        const star = document.createElement('i');
-        const size = Math.random()*1.7 + .6;
-        Object.assign(star.style, {
-            left: Math.random()*100+'%', top: Math.random()*100+'%',
-            width: size+'px', height: size+'px',
-            opacity: .2+Math.random()*.55, animationDelay: -Math.random()*9+'s'
-        });
-        sky.append(star);
-    }
+    let preferStill = false;
+    try { preferStill = localStorage.getItem('motion') === 'reduced'; } catch {}
+    const syncMotion = () => setMotion(preferStill || reduced.matches);
+    syncMotion();
+    reduced.addEventListener('change', syncMotion);
+    motion.addEventListener('click', () => {
+        preferStill = !root.classList.contains('still');
+        setMotion(preferStill);
+        try { localStorage.setItem('motion', preferStill ? 'reduced' : 'enabled'); } catch {}
+    });
 
     const menu = one('.menu');
     const nav = one('#nav');
     function toggleMenu(open) {
+        if (nav.classList.contains('open') === open) return;
         nav.classList.toggle('open', open);
         menu.setAttribute('aria-expanded', String(open));
         menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -73,21 +69,32 @@
 
     const links = all('nav a, .talk');
     const sections = links.map(link => one(link.hash));
+    // Cache positions when content changes. Scrolling only compares numbers.
+    let markers = [], active = 0;
     function highlightLink() {
-        const marker = innerHeight * .34;
-        let current = sections[0];
-        for (const section of sections) {
-            if (section.getBoundingClientRect().top <= marker) current = section;
-        }
-        if (innerHeight + scrollY >= root.scrollHeight - 3) current = one('#contact');
-        links.forEach(link => {
-            if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
+        const y = window.scrollY;
+        let next = markers.length - 1;
+        while (next > 0 && y < markers[next]) next--;
+        if (active === next) return;
+        links[active].removeAttribute('aria-current');
+        links[next].setAttribute('aria-current', 'location');
+        active = next;
     }
-    highlightLink();
+    function measureSections() {
+        const end = root.scrollHeight - innerHeight - 3;
+        markers = sections.map(section => Math.min(section.offsetTop - innerHeight * .34, end));
+        highlightLink();
+    }
+    measureSections();
+    if ('ResizeObserver' in window) {
+        const layout = new ResizeObserver(measureSections);
+        sections.forEach(section => layout.observe(section));
+        layout.observe(document.body);
+    } else {
+        one('.archive').addEventListener('toggle', measureSections);
+    }
     window.addEventListener('scroll', highlightLink, { passive: true });
-    window.addEventListener('resize', highlightLink);
+    window.addEventListener('resize', measureSections);
 
     // Keep each case study readable inline when the browser lacks dialog support.
     const dialog = one('#case');
@@ -135,7 +142,7 @@
             group.hidden = skills.every(skill => skill.hidden);
         }
         one('.empty').hidden = groups.some(group => !group.hidden);
-        highlightLink();
+        if (!('ResizeObserver' in window)) measureSections();
     }
     search.addEventListener('input', filterSkills);
     one('.empty button').addEventListener('click', () => {
@@ -171,7 +178,7 @@
                 entry.target.classList.add('show');
                 entrance.unobserve(entry.target);
             }
-        }, { threshold: .06 });
+        }, { rootMargin: '0px 0px 40px' });
         all('.reveal').forEach(el => entrance.observe(el));
     }
 })();

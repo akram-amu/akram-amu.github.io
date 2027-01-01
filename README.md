@@ -19,11 +19,11 @@ AI engineer and MCA student at Aligarh Muslim University. I build AI assistants,
 
 This is a static site. Run `python -m http.server 8000 --bind 127.0.0.1` in the project folder and open [localhost](http://127.0.0.1:8000/). No build step or API keys are needed.
 
-- Edit project descriptions, case studies, links, and skills in `index.html`.
+- Edit project descriptions, case studies, links, and skills in `index.html`. Shared SVG marks live at the end of the document to avoid separate icon requests.
 - `style.css` controls the layout, color themes, and transitions. `script.js` handles navigation, dialogs, filters, and accessibility controls.
-- `sculpture.js` draws the animated trefoil in WebGL 2. Browsers without WebGL display `assets/knot.webp`. The pause button controls motion across the site.
+- The hero uses a pre-rendered 3D trefoil. The browser selects `assets/knot-small.webp` at widths up to 740px and `assets/knot.webp` above that. Short CSS animations run on entry and interaction. The motion button remembers your preference.
 - The public [résumé](assets/Akram-Choudhury-Resume.pdf) is a separate PDF. Replace it when you update the website’s credentials.
 - Contact uses an email link and a copy button. The site collects no form submissions.
 - Keep `CNAME` and the `assets` folder with the site when publishing.
 
-Manrope and Inter are self-hosted under the SIL Open Font License. License texts are in [assets/fonts](assets/fonts/). Technology and social marks come from [Simple Icons](https://simpleicons.org/) and belong to their respective owners.
+The site uses self-hosted [Manrope](assets/fonts/manrope-LICENSE.txt). The downloadable résumé also uses [Inter](assets/fonts/inter-LICENSE.txt). Technology and social marks come from [Simple Icons](https://simpleicons.org/) and belong to their respective owners.
